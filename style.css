@@ -242,3 +242,56 @@ p.erreur { color: #9b1c1c; min-height: 1.5rem; }
 form.acces > div { display: flex; flex-direction: column; gap: 0.25rem; }
 form.acces label { font-size: 0.9rem; color: var(--texte-doux); }
 form.acces { align-items: flex-end; }
+
+/* ---------- Sommaire par domaines, chapitres et séries ---------- */
+
+.domaine { --couleur: var(--accent); margin: 2rem 0; }
+
+.domaine.d-a { --couleur: #6f7d10; }  /* Nombres et calculs */
+.domaine.d-b { --couleur: #9b2c72; }  /* Organisation et gestion de données, fonctions */
+.domaine.d-c { --couleur: #3f8f4a; }  /* Grandeurs et mesures */
+.domaine.d-d { --couleur: #1b8a9a; }  /* Espace et géométrie */
+
+main h2.bandeau {
+  background: var(--couleur);
+  color: #fff;
+  font-size: 1.15rem;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.chapitres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.carte {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-top: 4px solid var(--couleur);
+  border-radius: 4px;
+  padding: 0.7rem 1rem 0.8rem;
+}
+
+.carte h3 {
+  color: var(--couleur);
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+ul.series { list-style: none; padding: 0; margin: 0; }
+
+ul.series li {
+  padding: 0.25rem 0;
+  border-bottom: 1px dotted var(--bordure);
+}
+
+ul.series li:last-child { border-bottom: none; }
+
+/* Série pas encore disponible : grisée, sans lien */
+ul.series li.bientot { color: #999; }
+ul.series li.bientot::after { content: " — à venir"; font-size: 0.85rem; font-style: italic; }
